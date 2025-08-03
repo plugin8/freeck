@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title></title> 
+  <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      display: block;
+      z-index: 1;
+    }
+
+    #vipPanel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 10px 16px;
+      background: #111;
+      color: #10072c;
+      border-bottom: 2px solid #10072c;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10000;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #vipPanel span {
+      white-space: nowrap;
+    }
+
+    .period-label { color: white; }
+    .timer-label { color: #fff; }
+    .ai-label { color: #ffffff; }
+    .ai-value {
+      color: #ffffff;
+      text-shadow: 0 0 4px #000000;
+      font-weight: bold;
+    }
+
+    #toggleIcon {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 58px;
+      height: 58px;
+      font-size: 28px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #00f0ff, #005f99);
+      color: white;
+      border: 2px solid #00eaff;
+      box-shadow: 0 0 12px #00f0ff88, 0 0 18px #00eaff99, inset 0 0 8px #00eaff55;
+      display: none;
+      cursor: pointer;
+      z-index: 10001;
+      transition: all 0.3s ease;
+    }
+
+    #toggleIcon:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style> 
+</head> 
+<body> 
+  <iframe id="mainFrame" src="https://cklottery.cc/#/register?invitationCode=81158469088"></iframe> 
+  <div id="vipPanel" ondblclick="hidePanel()"> 
+    <span class="period-label">CkMod : <span id="period1m">20250721100010526</span></span> 
+    <span class="timer-label">Time: <span id="timer1m">00:10</span></span> 
+    <span class="ai-label">AI: <span id="randomWord" class="ai-value">Big</span></span> 
+  </div> 
+
+  <button id="toggleIcon" onclick="showPanel()" title="Show Panel">♥️</button> 
+
+  <script>
+    const vipPanel = document.getElementById('vipPanel');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const randomWordEl = document.getElementById('randomWord');
+
+    function hidePanel() {
+      vipPanel.style.display = 'none';
+      toggleIcon.style.display = 'block';
+    }
+
+    function showPanel() {
+      vipPanel.style.display = 'flex';
+      toggleIcon.style.display = 'none';
+    }
+
+    let lastMinute = -1;
+    const words = ['Big', 'Small'];
+
+    function updateData() {
+      const now = new Date();
+      const seconds = now.getUTCSeconds();
+      const remainingSeconds = 60 - seconds;
+      const minutes = now.getUTCMinutes();
+      const hours = now.getUTCHours();
+      const totalMinutes = hours * 60 + minutes;
+
+      if (seconds === 0 && lastMinute !== minutes) {
+        randomWordEl.textContent = words[Math.floor(Math.random() * words.length)];
+        lastMinute = minutes;
+      }
+
+      const year = now.getUTCFullYear();
+      const month = String(now.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(now.getUTCDate()).padStart(2, '0');
+      const dateStr = `${year}${month}${day}`;
+      const periodNumber = dateStr + '1000' + String(10001 + totalMinutes);
+      document.getElementById('period1m').textContent = periodNumber;
+
+      const formattedTime = `00:${String(remainingSeconds).padStart(2, '0')}`;
+      document.getElementById('timer1m').textContent = formattedTime;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      vipPanel.style.display = 'flex';
+      updateData();
+      setInterval(updateData, 1000);
+    });
+  </script> 
+</body>
+</html>
